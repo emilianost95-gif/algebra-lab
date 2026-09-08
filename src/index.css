@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-ink-950 text-ink-100 antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04';
+    /* Base cómoda de leer: 16px con interlineado holgado. Es una app para estudiar,
+       se pasa mucho rato leyendo explicaciones. */
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* Scrollbars discretas, para que no rompan el look de laboratorio */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink-800 rounded-full;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-700;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-400 ring-offset-2 ring-offset-ink-950 rounded;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-ink-800 bg-ink-900/60 backdrop-blur-sm;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-[15.5px] font-medium
+           transition-colors disabled:opacity-40 disabled:cursor-not-allowed select-none;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-500 active:bg-brand-700;
+  }
+  .btn-ghost {
+    @apply btn border border-ink-700 text-ink-200 hover:bg-ink-800 hover:text-white;
+  }
+  .btn-accent {
+    @apply btn bg-accent-500 text-ink-950 font-semibold hover:bg-accent-400;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-ink-700 bg-ink-950/80 px-3.5 py-2.5 text-[16.5px] text-ink-50
+           placeholder:text-ink-500 focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500;
+  }
+
+  .label {
+    @apply block text-[13px] font-semibold uppercase tracking-wider text-ink-400 mb-1.5;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink-700 bg-ink-900
+           px-2.5 py-1 text-[13px] font-medium text-ink-300;
+  }
+
+  /* Expresión matemática en modo texto (fuente mono) */
+  .math {
+    @apply font-mono text-ink-50;
+  }
+}
+
+/* KaTeX: heredamos el color del contenedor para que funcione en cualquier fondo */
+.katex {
+  color: inherit;
+  /* KaTeX rinde ópticamente más chico que el texto que lo rodea: este ajuste lo empareja. */
+  font-size: 1.14em;
+}
+.katex-display {
+  margin: 0;
+}
+
+/* Deslizadores con estilo propio y consistente entre navegadores */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: theme('colors.ink.800');
+}
+input[type='range']::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: theme('colors.ink.800');
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  margin-top: -7px;
+  height: 20px;
+  width: 20px;
+  border-radius: 999px;
+  background: theme('colors.brand.400');
+  border: 3px solid theme('colors.ink.950');
+  box-shadow: 0 0 0 1px theme('colors.brand.500');
+}
+input[type='range']::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 999px;
+  background: theme('colors.brand.400');
+  border: 3px solid theme('colors.ink.950');
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
