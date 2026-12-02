@@ -89,6 +89,7 @@ export default function App() {
           <button className="underline hover:text-ink-400" onClick={() => navigate({ kind: 'progress' })}>
             Mi progreso
           </button>
+          <p className="firma-autor mt-2">© 2026 Emiliano Santo Tomás</p>
         </footer>
       </div>
     </div>
